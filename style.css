@@ -1,0 +1,254 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+html,body{
+    width:100%;
+    height:100%;
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+    overflow-x:hidden;
+    overscroll-behavior:none;
+}
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background-image:url("img/fundo.jpg");
+    background-size:cover;
+    background-position:center;
+    background-attachment:scroll;
+}
+.container{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+}
+.envelope{
+    width:min(480px,85vw);
+    cursor:pointer;
+    animation:flutuar 2.5s ease-in-out infinite;
+    user-select:none;
+}
+.car{
+    margin-top:18px;
+    color:#fff;
+    font-size:clamp(16px,2.5vw,22px);
+    text-shadow:0 0 12px rgba(0,0,0,.8);
+}
+
+@keyframes flutuar{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-10px); }
+}
+.carta{
+    position:fixed;
+    inset:0;
+    margin:auto;
+    width:min(1000px,95vw);
+    height:min(90vh,900px);
+    background:rgba(255,255,255,0.96);
+    border-radius:28px;
+    padding:28px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.25), 0 0 60px rgba(255,105,180,0.25);
+    overflow-y:auto;
+    opacity:0;
+    transform:scale(0.5);
+    transition:transform 0.45s ease, opacity 0.45s ease;
+    pointer-events:none;
+    will-change: transform, opacity;
+    transform-origin: center;
+}
+
+.carta.abrir{
+    width:min(1000px,95vw);
+    height:min(90vh,900px);
+    opacity:1;
+    transform:scale(1);
+    pointer-events:auto;
+}
+
+.carta h1{
+    text-align:center;
+    color:#ff4d88;
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(32px,5vw,55px);
+    margin-bottom:20px;
+}
+
+.texto{
+    color:#555;
+    font-size:clamp(15px,2vw,17px);
+    line-height:1.9;
+    text-align:justify;
+}
+
+.importante{
+    font-size: 25px;
+    color: black;
+    font-family: 'Helvetica, sans-serif ',cursive;
+}
+
+.fechar{
+    position:absolute;
+    top:14px;
+    right:18px;
+    border:none;
+    background:none;
+    font-size:28px;
+    color:#ff4d88;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.fechar:hover{
+    transform:scale(1.2);
+    color:red;
+}
+
+.pedido{
+    margin-top:40px;
+    text-align:center;
+}
+
+.pedido h2{
+    color:#ff4d88;
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(26px,4vw,42px);
+    margin-bottom:25px;
+}
+
+.botoes{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.pedido button{
+    padding:14px 32px;
+    border:none;
+    border-radius:999px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.25s ease;
+}
+
+#sim{
+    background:linear-gradient(45deg,#ff4d88,#ff0066);
+    color:#fff;
+    box-shadow:0 8px 20px rgba(255,0,100,0.3);
+}
+
+#sim:hover{
+    transform:scale(1.08);
+}
+
+
+#nao{
+    background:#f2f2f2;
+    color:#444;
+}
+
+/* SUCESSO */
+.sucesso{
+    position:absolute;
+    inset:0;
+
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    padding:20px;
+
+    background:rgba(255,255,255,0.97);
+    backdrop-filter:blur(10px);
+}
+
+/* TÍTULO FINAL */
+.sucesso h1{
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(34px,5vw,58px);
+    color:#ff4d88;
+
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    50%{
+        text-shadow:
+        0 0 15px pink,
+        0 0 30px hotpink;
+    }
+}
+
+/* MENSAGEM */
+.mensagem{
+    margin-top:15px;
+    max-width:700px;
+    font-size:18px;
+    color:#555;
+}
+
+/* CONTADOR */
+.contador{
+    margin-top:25px;
+}
+
+.contador h3{
+    color:#ff4d88;
+    margin-bottom:10px;
+}
+
+#tempoJuntos{
+    font-size:18px;
+    color:#444;
+    line-height:1.6;
+}
+
+/* CORAÇÕES */
+.coracao{
+    position:fixed;
+    bottom:-50px;
+    font-size:32px;
+    pointer-events:none;
+    animation:subir 5s linear forwards;
+    filter:drop-shadow(0 0 8px pink);
+}
+
+@keyframes subir{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+/* RESPONSIVO MOBILE */
+@media (max-width:700px){
+
+    .carta{
+        padding:20px;
+    }
+
+    .texto{
+        text-align:left;
+        font-size:15px;
+    }
+
+    .pedido button{
+        width:100%;
+        max-width:220px;
+    }
+
+}
